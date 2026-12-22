@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Traffic History{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-head"><h2>Traffic history</h2>
+    <a id="export-link" class="btn btn-primary" href="/api/export" download>Download CSV report</a>
+  </div>
+  <form id="filter-form" class="filters" novalidate>
+    <div class="field"><label for="f-search">Search</label>
+      <input id="f-search" type="search" maxlength="50" placeholder="Value or time, e.g. 95 or 10:42"></div>
+    <div class="field"><label for="f-status">Status</label>
+      <select id="f-status">
+        <option value="">All</option>
+        <option value="Normal">Normal</option>
+        <option value="High Traffic">High Traffic</option>
+      </select></div>
+    <div class="field"><label for="f-start">From</label><input id="f-start" type="datetime-local"></div>
+    <div class="field"><label for="f-end">To</label><input id="f-end" type="datetime-local"></div>
+    <div class="field"><label for="f-per">Rows per page</label>
+      <select id="f-per"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></div>
+    <div class="field actions">
+      <button class="btn btn-primary" type="submit">Apply filters</button>
+      <button class="btn" type="button" id="f-reset">Reset</button>
+    </div>
+  </form>
+  <p class="help">Times are shown in your local time zone. All readings are simulated demo data.</p>
+
+  <div class="table-wrap table-loading" id="table-wrap">
+    <table>
+      <thead><tr><th>Time</th><th class="num">Traffic (Mbps)</th><th>Status</th><th>Source</th></tr></thead>
+      <tbody id="history-body"></tbody>
+    </table>
+    <div id="loading" class="overlay" role="status"><span class="spinner"></span> Loading history</div>
+  </div>
+  <p id="history-empty" class="empty" hidden>No readings match these filters. Clear a filter or start monitoring on the Dashboard.</p>
+
+  <div class="pager">
+    <span id="pager-info">-</span>
+    <div>
+      <button class="btn" id="prev" type="button">Previous</button>
+      <button class="btn" id="next" type="button">Next</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

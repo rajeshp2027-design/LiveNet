@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <div class="card-head"><h2>Traffic threshold</h2></div>
+  <div id="loading" class="inline-loading" role="status"><span class="spinner"></span> Loading settings</div>
+  <form id="settings-form" novalidate hidden>
+    <div class="field">
+      <label for="s-threshold">Threshold (Mbps)</label>
+      <input id="s-threshold" type="number" step="0.1" inputmode="decimal" required>
+      <p class="help" id="s-limits"></p>
+    </div>
+    <div class="field" id="token-field" hidden>
+      <label for="s-token">Admin token</label>
+      <input id="s-token" type="password" autocomplete="off">
+      <p class="help">This server requires a token to change settings. It is kept only for this browser tab.</p>
+    </div>
+    <button class="btn btn-primary" type="submit">Save settings</button>
+    <span id="s-msg" class="form-msg" role="status"></span>
+  </form>
+</section>
+
+<section class="card narrow">
+  <div class="card-head"><h2>How detection works</h2></div>
+  <p class="prose">A reading is labeled <strong>High Traffic</strong> when it is greater than the threshold. Otherwise it is labeled <strong>Normal</strong>. The label records the threshold in force when the reading was taken. Summary cards always use the current threshold.</p>
+  <p class="prose">High Traffic is not a security verdict. Real traffic rises for many harmless reasons, such as downloads and updates.</p>
+  <dl class="kv" id="s-info"></dl>
+</section>
+
+<section class="card narrow">
+  <div class="card-head"><h2>About the demo data</h2></div>
+  <p class="prose">This version creates simulated readings every two seconds while monitoring is active: a slow wave, random jitter and occasional spikes. They are not measurements of your network and do not show real attacks. LiveNet does not scan other computers or networks, and collects no passwords, browsing content or personal data.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

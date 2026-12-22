@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LiveNet{% endblock %} - LiveNet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('page_dashboard') }}">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#172a3d"/>
+          <path d="M3 17h6l3-9 5 17 3-8h9" fill="none" stroke="#5cc8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>LiveNet</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('page_dashboard') }}" class="{{ 'active' if active == 'dashboard' }}">Dashboard</a>
+        <a href="{{ url_for('page_history') }}" class="{{ 'active' if active == 'history' }}">Traffic History</a>
+        <a href="{{ url_for('page_reports') }}" class="{{ 'active' if active == 'reports' }}">Reports</a>
+        <a href="{{ url_for('page_settings') }}" class="{{ 'active' if active == 'settings' }}">Settings</a>
+      </nav>
+      <p class="sidebar-note">Demo build. Every reading is simulated.</p>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>LiveNet</h1>
+          <span class="subtitle">Smart Network Traffic Monitoring</span>
+        </div>
+        <div class="topbar-status">
+          <span id="demo-badge" class="badge badge-demo" hidden>Demo Mode: simulated data</span>
+          <span id="monitor-pill" class="pill pill-unknown" role="status">
+            <span class="dot"></span><span id="monitor-text">Checking status</span>
+          </span>
+        </div>
+      </header>
+
+      <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

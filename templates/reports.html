@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-head"><h2>Traffic report</h2>
+    <a id="export-link" class="btn btn-primary" href="/api/export" download>Download CSV report</a>
+  </div>
+  <form id="report-form" class="filters" novalidate>
+    <div class="field"><label for="r-start">From</label><input id="r-start" type="datetime-local"></div>
+    <div class="field"><label for="r-end">To</label><input id="r-end" type="datetime-local"></div>
+    <div class="field actions">
+      <button class="btn btn-primary" type="submit">Build report</button>
+      <button class="btn" type="button" data-range="1">Last hour</button>
+      <button class="btn" type="button" data-range="24">Last 24 hours</button>
+      <button class="btn" type="button" id="r-all">All data</button>
+    </div>
+  </form>
+  <p class="help">Statistics are calculated with NumPy. Readings are simulated, so this report describes demo data only.</p>
+  <div id="loading" class="inline-loading" role="status"><span class="spinner"></span> Building report</div>
+  <dl class="report-grid" id="report-grid" hidden>
+    <div><dt>Readings</dt><dd id="rp-count">-</dd></div>
+    <div><dt>Average</dt><dd id="rp-mean">-</dd></div>
+    <div><dt>Maximum</dt><dd id="rp-max">-</dd></div>
+    <div><dt>Minimum</dt><dd id="rp-min">-</dd></div>
+    <div><dt>Std. deviation</dt><dd id="rp-std">-</dd></div>
+    <div><dt>Peak time</dt><dd id="rp-peak">-</dd></div>
+    <div><dt>Threshold</dt><dd id="rp-threshold">-</dd></div>
+    <div><dt>Above threshold</dt><dd id="rp-high">-</dd></div>
+  </dl>
+  <p id="report-empty" class="empty" hidden>No readings in this period. Choose a wider range or start monitoring.</p>
+</section>
+
+<section class="card" id="top-card" hidden>
+  <div class="card-head"><h2>Highest readings in this period</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time</th><th class="num">Traffic (Mbps)</th><th>Status</th></tr></thead>
+      <tbody id="top-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports.js') }}"></script>{% endblock %}
