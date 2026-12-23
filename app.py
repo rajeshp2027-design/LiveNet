@@ -53,10 +53,10 @@ def create_app(test_config=None):
         default_threshold=cfg["DEFAULT_THRESHOLD_MBPS"],
     )
 
-    app.extensions["simulator"] = simulator
-        @app.before_request
-    def update_simulation():
+     app.extensions["simulator"] = simulator
 
+    @app.before_request
+    def update_simulation():
         if (
             is_vercel
             and request.method == "GET"
