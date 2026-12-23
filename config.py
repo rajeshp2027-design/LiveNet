@@ -21,6 +21,7 @@ class Config:
     DATABASE_PATH = os.environ.get(
         "LIVENET_DB", str(BASE_DIR / "database" / "livenet.db")
     )
+    DATABASE_URL = os.environ.get("DATABASE_URL")
     MAX_STORED_READINGS = 50_000   # oldest readings are deleted beyond this
     MAX_EXPORT_ROWS = 100_000      # safety limit for CSV export / reports
 
