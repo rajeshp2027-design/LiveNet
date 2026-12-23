@@ -54,6 +54,15 @@ def create_app(test_config=None):
     )
 
     app.extensions["simulator"] = simulator
+        @app.before_request
+    def update_simulation():
+
+        if (
+            is_vercel
+            and request.method == "GET"
+            and request.path == "/api/dashboard"
+        ):
+            simulator.poll()
 
     # Background simulator for local execution only
     if cfg["START_SIMULATOR"] and not is_vercel:
