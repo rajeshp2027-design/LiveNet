@@ -53,10 +53,11 @@ def create_app(test_config=None):
         default_threshold=cfg["DEFAULT_THRESHOLD_MBPS"],
     )
 
-     app.extensions["simulator"] = simulator
+    app.extensions["simulator"] = simulator
 
     @app.before_request
     def update_simulation():
+
         if (
             is_vercel
             and request.method == "GET"
@@ -76,8 +77,7 @@ def create_app(test_config=None):
     app.register_blueprint(traffic_bp)
     app.register_blueprint(settings_bp)
 
-    # ---------------- Pages ----------------
-
+    # Dashboard page
     @app.get("/")
     def page_dashboard():
         return render_template(
@@ -85,6 +85,7 @@ def create_app(test_config=None):
             active="dashboard"
         )
 
+    # History page
     @app.get("/history")
     def page_history():
         return render_template(
@@ -92,6 +93,7 @@ def create_app(test_config=None):
             active="history"
         )
 
+    # Reports page
     @app.get("/reports")
     def page_reports():
         return render_template(
@@ -99,6 +101,7 @@ def create_app(test_config=None):
             active="reports"
         )
 
+    # Settings page
     @app.get("/settings")
     def page_settings():
         return render_template(
@@ -109,8 +112,6 @@ def create_app(test_config=None):
     @app.get("/favicon.ico")
     def favicon():
         return "", 204
-
-    # ---------------- Response headers ----------------
 
     @app.after_request
     def add_headers(response):
@@ -129,8 +130,6 @@ def create_app(test_config=None):
             response.headers["Cache-Control"] = "no-store"
 
         return response
-
-    # ---------------- Error handling ----------------
 
     @app.errorhandler(HTTPException)
     def handle_http_error(err):
